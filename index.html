@@ -6,572 +6,585 @@
   <title>Não Pode</title>
   <style>
     :root{
-      --rose: #d6a6a6;     /* rosé gold */
-      --rose-2:#f2d6d1;
-      --brown:#5a3a2e;
-      --brown-2:#8a6a5c;
-      --bg:#fbf7f6;
-      --card:#ffffff;
-      --shadow: 0 10px 26px rgba(0,0,0,.08);
+      --bg: #fbf7f6;
+      --card: #ffffff;
+      --rose: #c9a4a1;      /* rosé gold */
+      --rose-2:#e7d2d0;
+      --brown:#4a2f2a;      /* marrom */
+      --brown-2:#6a4a43;
+      --muted:#8a7b77;
+      --shadow: 0 10px 28px rgba(74,47,42,.10);
       --radius: 22px;
     }
-
-    *{ box-sizing:border-box; }
+    *{box-sizing:border-box}
     body{
       margin:0;
-      padding:22px;
+      padding:22px 18px 26px;
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-      background: radial-gradient(1200px 700px at 10% 0%, var(--rose-2), var(--bg));
+      background: radial-gradient(1200px 600px at 50% -100px, var(--rose-2), var(--bg));
       color: var(--brown);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
-
-    .wrap{
-      max-width: 560px;
-      margin: 0 auto;
-      display:flex;
-      flex-direction:column;
-      gap:14px;
-    }
-
+    .wrap{max-width:560px;margin:0 auto}
     .topbar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding: 10px 12px;
-      background: rgba(255,255,255,.65);
-      border: 1px solid rgba(90,58,46,.12);
-      border-radius: 18px;
-      backdrop-filter: blur(8px);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-bottom:14px;
     }
-
-    .teamNow{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      font-weight:700;
+    .brand{
+      font-weight:800;
       letter-spacing:.2px;
-    }
-    .teamEmoji{
-      width: 36px; height: 36px;
-      display:grid; place-items:center;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(214,166,166,.55), rgba(255,255,255,.8));
-      border: 1px solid rgba(90,58,46,.12);
-      font-size: 20px;
-    }
-
-    .scores{
-      display:flex;
-      gap:10px;
-      font-size: 13px;
-      color: var(--brown-2);
+      color:var(--brown);
+      display:flex; align-items:center; gap:10px;
     }
     .pill{
-      padding: 8px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(90,58,46,.12);
-      background: rgba(255,255,255,.7);
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(201,164,161,.20);
+      color: var(--brown);
+      border:1px solid rgba(201,164,161,.35);
+      font-size:13px;
       white-space:nowrap;
     }
-
     .card{
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px 18px;
-      border: 1px solid rgba(90,58,46,.10);
-      text-align:center;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(201,164,161,.35);
+      padding:22px;
     }
-
-    h1{
-      margin: 0 0 8px;
-      font-size: 34px;
-      letter-spacing:.2px;
-      color: var(--brown);
-    }
-
-    .subtitle{
+    .bigTitle{
+      font-size:40px;
       margin:0;
-      color: var(--brown-2);
-      font-size: 14px;
-      line-height: 1.35;
+      line-height:1.05;
+      letter-spacing:-.3px;
     }
-
-    .bigWord{
-      margin: 10px 0 12px;
-      font-size: 34px;
-      font-weight: 800;
-      letter-spacing:.4px;
-      color: var(--brown);
+    .sub{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.4;
     }
-
-    .forbidden{
-      font-size: 18px;
-      line-height: 1.5;
-      color: var(--brown-2);
-      min-height: 28px;
-    }
-
-    .controls{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-    }
-
+    .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
     .btn{
-      flex:1;
-      min-width: 160px;
-      padding: 16px 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(90,58,46,.14);
-      background: linear-gradient(180deg, rgba(214,166,166,.30), rgba(255,255,255,.95));
+      width:100%;
+      border:0;
+      border-radius:16px;
+      padding:16px 16px;
+      font-size:18px;
+      font-weight:700;
+      background: var(--brown);
+      color:#fff;
+      box-shadow: 0 10px 20px rgba(74,47,42,.18);
+      transition: transform .05s ease;
+      cursor:pointer;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn.secondary{
+      background: rgba(201,164,161,.18);
       color: var(--brown);
-      font-size: 18px;
-      font-weight: 750;
-      letter-spacing:.2px;
+      border:1px solid rgba(201,164,161,.55);
+      box-shadow:none;
+      font-weight:800;
     }
-    .btn:active{ transform: translateY(1px); }
-
-    .btnPrimary{
-      background: linear-gradient(180deg, rgba(90,58,46,.98), rgba(90,58,46,.92));
-      color: #fff;
-      border: 1px solid rgba(90,58,46,.20);
-    }
-
-    .btnGood{
-      background: linear-gradient(180deg, rgba(214,166,166,.75), rgba(214,166,166,.45));
-      border: 1px solid rgba(90,58,46,.14);
+    .btn.ghost{
+      background: transparent;
       color: var(--brown);
+      border:1px solid rgba(201,164,161,.55);
+      box-shadow:none;
     }
-
-    .row{
-      display:flex;
-      gap:10px;
-      justify-content:center;
-      align-items:center;
-      flex-wrap:wrap;
-      margin-top: 8px;
-      color: var(--brown-2);
-      font-size: 14px;
+    .btn.small{
+      padding:10px 12px;
+      font-size:14px;
+      border-radius:14px;
     }
-
+    .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%}
+    .teamBox{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px;
+      border-radius:18px;
+      background: rgba(201,164,161,.16);
+      border:1px solid rgba(201,164,161,.40);
+      margin-bottom:12px;
+    }
+    .teamName{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900;
+      font-size:18px;
+    }
+    .teamEmoji{font-size:22px}
     .timer{
       font-variant-numeric: tabular-nums;
-      font-weight: 800;
+      font-size:28px;
+      font-weight:900;
       color: var(--brown);
+      padding:10px 14px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid rgba(201,164,161,.45);
+      box-shadow: 0 8px 18px rgba(74,47,42,.07);
+      min-width:110px;
+      text-align:center;
     }
-
-    .seg{
-      border-radius: 14px;
-      border: 1px solid rgba(90,58,46,.12);
-      background: rgba(255,255,255,.7);
-      padding: 8px 10px;
-      display:flex;
-      gap:8px;
-      align-items:center;
-      justify-content:center;
-      flex-wrap:wrap;
+    .word{
+      margin:12px 0 0;
+      font-size:36px;
+      font-weight:950;
+      letter-spacing:-.2px;
     }
-
-    .choice{
-      display:flex;
-      gap:8px;
-      align-items:center;
-      justify-content:center;
-      flex-wrap:wrap;
-      margin-top: 10px;
+    .forbidden{
+      margin-top:10px;
+      font-size:18px;
+      line-height:1.45;
+      color: var(--brown-2);
     }
-
-    .chip{
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(90,58,46,.14);
-      background: rgba(255,255,255,.8);
-      color: var(--brown);
-      font-weight: 700;
-      cursor:pointer;
-      user-select:none;
-    }
-    .chip.active{
-      background: rgba(214,166,166,.55);
-      border-color: rgba(90,58,46,.18);
-    }
-
     .hint{
-      margin-top: 10px;
-      font-size: 12px;
-      color: rgba(90,58,46,.65);
+      margin-top:12px;
+      color: var(--muted);
+      font-size:13px;
+      line-height:1.4;
+      text-align:center;
     }
-
     .fimWrap{
+      margin-top:16px;
       display:flex;
       justify-content:center;
-      margin-top: 8px;
     }
-
-    .btnFim{
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(90,58,46,.18);
-      background: rgba(255,255,255,.72);
+    .divider{height:1px;background:rgba(201,164,161,.35);margin:16px 0}
+    .scoreBig{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:14px;
+    }
+    .scoreCard{
+      padding:16px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid rgba(201,164,161,.40);
+      box-shadow: 0 8px 18px rgba(74,47,42,.07);
+    }
+    .scoreCard .t{font-weight:900; display:flex; align-items:center; gap:10px}
+    .scoreCard .p{font-size:34px; font-weight:950; margin-top:8px}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(201,164,161,.45);
+      background: rgba(201,164,161,.14);
+      font-size:12px;
       color: var(--brown);
-      font-weight: 800;
-      letter-spacing:.4px;
-      font-size: 13px;
+      font-weight:800;
     }
-
-    .disabled{
-      opacity:.45;
-      pointer-events:none;
-    }
-
-    .divider{
-      height:1px;
-      background: rgba(90,58,46,.10);
-      margin: 14px 0 8px;
-    }
+    .hidden{display:none !important;}
   </style>
 </head>
 <body>
   <div class="wrap">
-
     <div class="topbar">
-      <div class="teamNow">
-        <div class="teamEmoji" id="teamEmoji">🐴</div>
-        <div>
-          <div id="teamName" style="font-size:14px;">Time Pônei</div>
-          <div style="font-size:12px;color:var(--brown-2);font-weight:600;" id="teamTurn">Sua vez!</div>
-        </div>
+      <div class="brand">
+        <span class="badge">🃏 Não Pode</span>
       </div>
+      <div class="pill" id="deckInfo">Baralho: 60</div>
+    </div>
 
-      <div class="scores">
-        <div class="pill" id="scoreA">🐴 0</div>
-        <div class="pill" id="scoreB">☀️ 0</div>
+    <!-- SETUP -->
+    <div class="card" id="screenSetup">
+      <h1 class="bigTitle">Configurar rodada</h1>
+      <p class="sub">Escolha a duração de cada jogada. A cada carta, o time alterna automaticamente.</p>
+
+      <div class="row">
+        <div class="grid2">
+          <button class="btn secondary" id="btn30">⏱️ 30s</button>
+          <button class="btn secondary" id="btn60">⏱️ 1 min</button>
+        </div>
+        <button class="btn" id="btnStartRound" disabled>Iniciar rodada</button>
+        <p class="hint" id="setupHint">Escolha 30s ou 1 min para habilitar o início.</p>
       </div>
     </div>
 
-    <div class="card">
-      <h1>Não Pode</h1>
-      <p class="subtitle" id="statusText">Escolha o tempo e toque em <b>Iniciar rodada</b>.</p>
-
-      <div class="choice" aria-label="Escolha do tempo">
-        <div class="chip active" id="chip30">⏱️ 30s</div>
-        <div class="chip" id="chip60">⏱️ 1 min</div>
+    <!-- GAME -->
+    <div class="card hidden" id="screenGame">
+      <div class="teamBox">
+        <div class="teamName">
+          <span class="teamEmoji" id="teamEmoji">🦄</span>
+          <span id="teamLabel">Time Pônei</span>
+        </div>
+        <div class="timer" id="timer">00:30</div>
       </div>
 
-      <div class="divider"></div>
+      <!-- Estado: esperando clicar para sortear -->
+      <div id="stateIdle">
+        <h2 class="word" style="margin-top:8px;">Pronto?</h2>
+        <p class="sub" style="text-align:center;margin-top:8px;">
+          Toque em <b>“Nova carta”</b> para começar a jogada deste time.
+        </p>
 
-      <div class="row">
-        <div class="seg">
-          <span>Tempo:</span>
-          <span class="timer" id="timer">00:00</span>
+        <div class="row">
+          <button class="btn" id="btnNewCard">Nova carta</button>
         </div>
-        <div class="seg">
-          <span>Cartas na rodada:</span>
-          <span class="timer" id="deckLeft">0</span>
-        </div>
+        <p class="hint">Não há repetição de cartas na rodada.</p>
       </div>
 
-      <div class="bigWord" id="word">—</div>
-      <div class="forbidden" id="forbidden">Toque em “Próxima carta” quando a rodada estiver valendo.</div>
+      <!-- Estado: carta na tela + jogada valendo -->
+      <div id="statePlaying" class="hidden">
+        <div class="divider"></div>
+        <div class="word" id="word">—</div>
+        <div class="forbidden" id="forbidden">—</div>
 
-      <div class="controls" style="margin-top:16px;">
-        <button class="btn btnPrimary" id="startBtn">Iniciar rodada</button>
-        <button class="btn" id="nextBtn">Próxima carta</button>
-        <button class="btn btnGood" id="hitBtn">Acertou (+10)</button>
+        <div class="row">
+          <button class="btn" id="btnHit">Acertou (+10)</button>
+          <button class="btn ghost" id="btnMiss">Não acertou</button>
+        </div>
+
+        <p class="hint">Quando acabar o tempo, a jogada termina automaticamente.</p>
+      </div>
+
+      <!-- Estado: fim do tempo / aguardando próxima -->
+      <div id="stateBetween" class="hidden">
+        <div class="divider"></div>
+        <h2 class="word" style="margin-top:10px;">Jogada finalizada</h2>
+        <p class="sub" style="text-align:center;margin-top:8px;">
+          Próximo: <b id="nextTeamText">🌞 Time Sol</b>
+        </p>
+        <div class="row">
+          <button class="btn" id="btnNextTurn">Continuar</button>
+        </div>
       </div>
 
       <div class="fimWrap">
-        <button class="btnFim" id="endBtn">FIM</button>
+        <button class="btn small secondary" id="btnEndRound">FIM</button>
+      </div>
+    </div>
+
+    <!-- END -->
+    <div class="card hidden" id="screenEnd">
+      <h1 class="bigTitle">Fim da rodada</h1>
+      <p class="sub">Pontuação final (10 pontos por acerto dentro do tempo).</p>
+
+      <div class="scoreBig">
+        <div class="scoreCard">
+          <div class="t">🦄 Time Pônei</div>
+          <div class="p" id="scorePonei">0</div>
+        </div>
+        <div class="scoreCard">
+          <div class="t">🌞 Time Sol</div>
+          <div class="p" id="scoreSol">0</div>
+        </div>
       </div>
 
-      <div class="hint" id="hint">
-        Dica: para pontuar, toque em <b>Acertou</b> antes do tempo zerar. A rodada só termina quando você tocar em <b>FIM</b>.
+      <div class="row" style="margin-top:16px;">
+        <button class="btn" id="btnNewRound">Nova rodada</button>
       </div>
+      <p class="hint">Dica: adicione à Tela de Início para parecer um app.</p>
     </div>
   </div>
 
 <script>
-  // ====== Cartas (60) ======
-  const cards = [
-    { word:"Flamingo", forbidden:["ave","rosa","praia"] },
-    { word:"Abacaxi", forbidden:["fruta","amarelo","doce"] },
-    { word:"Cinema", forbidden:["filme","pipoca","tela"] },
-    { word:"Cachorro", forbidden:["animal","latir","pet"] },
-    { word:"Chocolate", forbidden:["doce","cacau","açúcar"] },
-    { word:"Dentista", forbidden:["dente","médico","consulta"] },
-    { word:"Avião", forbidden:["voar","aeroporto","piloto"] },
-    { word:"Biblioteca", forbidden:["livro","silêncio","estudar"] },
-    { word:"Sorvete", forbidden:["gelado","sobremesa","casquinha"] },
-    { word:"Relógio", forbidden:["tempo","horas","pulso"] },
-    { word:"Elefante", forbidden:["animal","tromba","grande"] },
-    { word:"Praia", forbidden:["mar","areia","sol"] },
-    { word:"Telefone", forbidden:["ligar","celular","mensagem"] },
-    { word:"Pizza", forbidden:["queijo","redonda","italiana"] },
-    { word:"Professor", forbidden:["escola","aula","ensinar"] },
-    { word:"Computador", forbidden:["tela","teclado","internet"] },
-    { word:"Café", forbidden:["bebida","quente","manhã"] },
-    { word:"Futebol", forbidden:["bola","gol","time"] },
-    { word:"Óculos", forbidden:["ver","visão","lentes"] },
-    { word:"Chuva", forbidden:["água","nuvem","molhar"] },
-    { word:"Montanha", forbidden:["alto","pedra","subir"] },
-    { word:"Espelho", forbidden:["reflexo","olhar","vidro"] },
-    { word:"Bicicleta", forbidden:["pedalar","roda","guidão"] },
-    { word:"Gato", forbidden:["animal","miar","bigode"] },
-    { word:"Hospital", forbidden:["médico","doente","emergência"] },
-    { word:"Fogo", forbidden:["quente","chama","queimar"] },
-    { word:"Natal", forbidden:["dezembro","presente","papai projection?"] }, // segurança: corrigir? (abaixo sobrescrevo)
-  ];
+/** ===== CARTAS (60) ===== */
+const cards = [
+  { word:"Flamingo", forbidden:["ave","rosa","praia"] },
+  { word:"Abacaxi", forbidden:["fruta","amarelo","doce"] },
+  { word:"Cinema", forbidden:["filme","pipoca","tela"] },
+  { word:"Cachorro", forbidden:["animal","latir","pet"] },
+  { word:"Chocolate", forbidden:["doce","cacau","açúcar"] },
+  { word:"Dentista", forbidden:["dente","médico","consulta"] },
+  { word:"Avião", forbidden:["voar","aeroporto","piloto"] },
+  { word:"Biblioteca", forbidden:["livro","silêncio","estudar"] },
+  { word:"Sorvete", forbidden:["gelado","sobremesa","casquinha"] },
+  { word:"Relógio", forbidden:["tempo","horas","pulso"] },
+  { word:"Elefante", forbidden:["animal","tromba","grande"] },
+  { word:"Praia", forbidden:["mar","areia","sol"] },
+  { word:"Telefone", forbidden:["ligar","celular","mensagem"] },
+  { word:"Pizza", forbidden:["queijo","redonda","italiana"] },
+  { word:"Professor", forbidden:["escola","aula","ensinar"] },
+  { word:"Computador", forbidden:["tela","teclado","internet"] },
+  { word:"Café", forbidden:["bebida","quente","manhã"] },
+  { word:"Futebol", forbidden:["bola","gol","time"] },
+  { word:"Óculos", forbidden:["ver","visão","lentes"] },
+  { word:"Chuva", forbidden:["água","nuvem","molhar"] },
+  { word:"Montanha", forbidden:["alto","pedra","subir"] },
+  { word:"Espelho", forbidden:["reflexo","olhar","vidro"] },
+  { word:"Bicicleta", forbidden:["pedalar","roda","guidão"] },
+  { word:"Gato", forbidden:["animal","miar","bigode"] },
+  { word:"Hospital", forbidden:["médico","doente","emergência"] },
+  { word:"Fogo", forbidden:["quente","chama","queimar"] },
+  { word:"Natal", forbidden:["dezembro","presente","papai noel"] },
+  { word:"Banheiro", forbidden:["vaso","xixi","chuveiro"] },
+  { word:"Dinheiro", forbidden:["pagar","comprar","banco"] },
+  { word:"Geladeira", forbidden:["frio","comida","cozinha"] },
+  { word:"Viagem", forbidden:["férias","avião","hotel"] },
+  { word:"Lua", forbidden:["noite","céu","satélite"] },
+  { word:"Bolo", forbidden:["aniversário","doce","forno"] },
+  { word:"Ônibus", forbidden:["transporte","passageiros","parada"] },
+  { word:"Cadeira", forbidden:["sentar","móvel","pernas"] },
+  { word:"Circo", forbidden:["palhaço","lona","espetáculo"] },
+  { word:"Trem", forbidden:["trilho","estação","vagão"] },
+  { word:"Pipoca", forbidden:["milho","cinema","estourar"] },
+  { word:"Flor", forbidden:["planta","pétala","jardim"] },
+  { word:"Espaguete", forbidden:["macarrão","massa","molho"] },
+  { word:"Aranha", forbidden:["inseto","teia","oito"] },
+  { word:"Óculos de sol", forbidden:["escuro","verão","olhos"] },
+  { word:"Elevador", forbidden:["subir","descer","prédio"] },
+  { word:"Pirata", forbidden:["navio","tesouro","tapa-olho"] },
+  { word:"Cobra", forbidden:["animal","rastejar","veneno"] },
+  { word:"Travesseiro", forbidden:["dormir","cama","cabeça"] },
+  { word:"Semáforo", forbidden:["trânsito","sinal","carro"] },
+  { word:"Fantasma", forbidden:["medo","branco","assombrar"] },
 
-  // Corrige a carta Natal conforme a que usamos:
-  cards[cards.length - 1] = { word:"Natal", forbidden:["dezembro","presente","papai noel"] };
+  // difíceis
+  { word:"Tempo", forbidden:["horas","passar","relógio"] },
+  { word:"Liberdade", forbidden:["preso","escolha","direito"] },
+  { word:"Saudade", forbidden:["sentir","falta","lembrar"] },
+  { word:"Silêncio", forbidden:["som","barulho","falar"] },
+  { word:"Mentira", forbidden:["verdade","enganar","falso"] },
+  { word:"Futuro", forbidden:["amanhã","depois","tempo"] },
+  { word:"Caos", forbidden:["bagunça","confusão","desordem"] },
+  { word:"Orgulho", forbidden:["ego","vaidade","soberba"] },
+  { word:"Destino", forbidden:["caminho","futuro","sorte"] },
+  { word:"Consciência", forbidden:["mente","pensar","moral"] }
+];
 
-  // Continua:
-  cards.push(
-    { word:"Banheiro", forbidden:["vaso","xixi","chuveiro"] },
-    { word:"Dinheiro", forbidden:["pagar","comprar","banco"] },
-    { word:"Geladeira", forbidden:["frio","comida","cozinha"] },
-    { word:"Viagem", forbidden:["férias","avião","hotel"] },
-    { word:"Lua", forbidden:["noite","céu","satélite"] },
-    { word:"Bolo", forbidden:["aniversário","doce","forno"] },
-    { word:"Ônibus", forbidden:["transporte","passageiros","parada"] },
-    { word:"Cadeira", forbidden:["sentar","móvel","pernas"] },
-    { word:"Circo", forbidden:["palhaço","lona","espetáculo"] },
-    { word:"Trem", forbidden:["trilho","estação","vagão"] },
-    { word:"Pipoca", forbidden:["milho","cinema","estourar"] },
-    { word:"Flor", forbidden:["planta","pétala","jardim"] },
-    { word:"Espaguete", forbidden:["macarrão","massa","molho"] },
-    { word:"Aranha", forbidden:["inseto","teia","oito"] },
-    { word:"Óculos de sol", forbidden:["escuro","verão","olhos"] },
-    { word:"Elevador", forbidden:["subir","descer","prédio"] },
-    { word:"Pirata", forbidden:["navio","tesouro","tapa-olho"] },
-    { word:"Cobra", forbidden:["animal","rastejar","veneno"] },
-    { word:"Travesseiro", forbidden:["dormir","cama","cabeça"] },
-    { word:"Semáforo", forbidden:["trânsito","sinal","carro"] },
-    { word:"Fantasma", forbidden:["medo","branco","assombrar"] },
+/** ===== ESTADO ===== */
+const TEAMS = [
+  { name: "Time Pônei", emoji: "🦄" },
+  { name: "Time Sol", emoji: "🌞" },
+];
 
-    // difíceis
-    { word:"Tempo", forbidden:["horas","passar","relógio"] },
-    { word:"Liberdade", forbidden:["preso","escolha","direito"] },
-    { word:"Saudade", forbidden:["sentir","falta","lembrar"] },
-    { word:"Silêncio", forbidden:["som","barulho","falar"] },
-    { word:"Mentira", forbidden:["verdade","enganar","falso"] },
-    { word:"Futuro", forbidden:["amanhã","depois","tempo"] },
-    { word:"Caos", forbidden:["bagunça","confusão","desordem"] },
-    { word:"Orgulho", forbidden:["ego","vaidade","soberba"] },
-    { word:"Destino", forbidden:["caminho","futuro","sorte"] },
-    { word:"Consciência", forbidden:["mente","pensar","moral"] }
-  );
+let durationSec = null;     // 30 ou 60
+let deck = [];
+let currentTeam = 0;        // 0/1
+let points = [0, 0];
+let currentCard = null;
 
-  // ====== Times ======
-  const teams = [
-    { key:"A", name:"Time Pônei", emoji:"🐴", score:0 },
-    { key:"B", name:"Time Sol",   emoji:"☀️", score:0 },
-  ];
-  let currentTeamIndex = 0;
+let remaining = 0;
+let timerId = null;
+let isPlaying = false;
 
-  // ====== Estado da rodada ======
-  let selectedSeconds = 30;
-  let remaining = 0;
-  let timerId = null;
-  let roundActive = false;
-  let deckRound = [];
-  let currentCard = null;
+/** Wake Lock (tela sempre ligada, quando suportado) */
+let wakeLock = null;
 
-  // Wake Lock
-  let wakeLock = null;
+function fmtTime(sec){
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
 
-  // ====== Elementos UI ======
-  const el = {
-    teamEmoji: document.getElementById("teamEmoji"),
-    teamName: document.getElementById("teamName"),
-    teamTurn: document.getElementById("teamTurn"),
-    scoreA: document.getElementById("scoreA"),
-    scoreB: document.getElementById("scoreB"),
-
-    chip30: document.getElementById("chip30"),
-    chip60: document.getElementById("chip60"),
-
-    statusText: document.getElementById("statusText"),
-    timer: document.getElementById("timer"),
-    deckLeft: document.getElementById("deckLeft"),
-    word: document.getElementById("word"),
-    forbidden: document.getElementById("forbidden"),
-
-    startBtn: document.getElementById("startBtn"),
-    nextBtn: document.getElementById("nextBtn"),
-    hitBtn: document.getElementById("hitBtn"),
-    endBtn: document.getElementById("endBtn"),
-  };
-
-  function pad2(n){ return String(n).padStart(2,"0"); }
-  function fmtTime(sec){
-    const m = Math.floor(sec/60);
-    const s = sec % 60;
-    return `${pad2(m)}:${pad2(s)}`;
+function shuffle(array){
+  for(let i=array.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [array[i], array[j]] = [array[j], array[i]];
   }
+  return array;
+}
 
-  function shuffle(arr){
-    for(let i=arr.length-1;i>0;i--){
-      const j = Math.floor(Math.random()*(i+1));
-      [arr[i],arr[j]] = [arr[j],arr[i]];
+/** ===== UI helpers ===== */
+const el = (id) => document.getElementById(id);
+
+function show(screenId){
+  ["screenSetup","screenGame","screenEnd"].forEach(s => el(s).classList.add("hidden"));
+  el(screenId).classList.remove("hidden");
+}
+
+function setTeamUI(){
+  el("teamEmoji").textContent = TEAMS[currentTeam].emoji;
+  el("teamLabel").textContent = TEAMS[currentTeam].name;
+  el("nextTeamText").textContent = `${TEAMS[1-currentTeam].emoji} ${TEAMS[1-currentTeam].name}`;
+}
+
+function setDeckInfo(){
+  el("deckInfo").textContent = `Cartas restantes: ${deck.length}`;
+}
+
+function setTimerUI(){
+  el("timer").textContent = fmtTime(remaining);
+}
+
+function setGameState(state){
+  // state: idle | playing | between
+  el("stateIdle").classList.toggle("hidden", state !== "idle");
+  el("statePlaying").classList.toggle("hidden", state !== "playing");
+  el("stateBetween").classList.toggle("hidden", state !== "between");
+}
+
+/** ===== Wake Lock ===== */
+async function enableWakeLock(){
+  try{
+    if("wakeLock" in navigator){
+      wakeLock = await navigator.wakeLock.request("screen");
     }
-    return arr;
+  }catch(e){
+    // se falhar, só ignora (iOS às vezes limita)
   }
+}
 
-  function setChips(){
-    el.chip30.classList.toggle("active", selectedSeconds === 30);
-    el.chip60.classList.toggle("active", selectedSeconds === 60);
-  }
-
-  function updateTeamUI(){
-    const tA = teams[0], tB = teams[1], t = teams[currentTeamIndex];
-    el.teamEmoji.textContent = t.emoji;
-    el.teamName.textContent = t.name;
-    el.teamTurn.textContent = roundActive ? "Rodada valendo!" : "Escolha o tempo e inicie";
-    el.scoreA.textContent = `${tA.emoji} ${tA.score}`;
-    el.scoreB.textContent = `${tB.emoji} ${tB.score}`;
-  }
-
-  function setControls(){
-    // regra: não sortear sem pedir -> Próxima carta só funciona durante rodada ativa
-    el.nextBtn.classList.toggle("disabled", !roundActive);
-    // só pontua antes do tempo acabar
-    const canScore = roundActive && remaining > 0 && currentCard !== null;
-    el.hitBtn.classList.toggle("disabled", !canScore);
-    // start só quando não está ativa
-    el.startBtn.classList.toggle("disabled", roundActive);
-  }
-
-  function resetCardFace(){
-    el.word.textContent = "—";
-    el.forbidden.textContent = "Toque em “Próxima carta” quando a rodada estiver valendo.";
-  }
-
-  function updateRoundUI(){
-    el.timer.textContent = fmtTime(remaining);
-    el.deckLeft.textContent = String(deckRound.length);
-    updateTeamUI();
-    setControls();
-  }
-
-  async function requestWakeLock(){
-    try{
-      if ("wakeLock" in navigator && navigator.wakeLock && navigator.wakeLock.request) {
-        wakeLock = await navigator.wakeLock.request("screen");
-      }
-    }catch(e){
-      // iOS/Safari pode bloquear; tudo bem.
+async function disableWakeLock(){
+  try{
+    if(wakeLock){
+      await wakeLock.release();
       wakeLock = null;
     }
+  }catch(e){}
+}
+
+document.addEventListener("visibilitychange", async () => {
+  // se voltou pro app durante jogo, tenta manter a tela ligada de novo
+  if(document.visibilityState === "visible" && !el("screenGame").classList.contains("hidden")){
+    await enableWakeLock();
   }
+});
 
-  function releaseWakeLock(){
-    try{
-      if (wakeLock && wakeLock.release) wakeLock.release();
-    }catch(e){}
-    wakeLock = null;
-  }
+/** ===== JOGO ===== */
+function startRound(){
+  points = [0,0];
+  currentTeam = 0;
+  deck = shuffle([...cards]); // sem repetição na rodada
+  currentCard = null;
 
-  document.addEventListener("visibilitychange", async () => {
-    // Se voltar pra aba, tenta reativar.
-    if (document.visibilityState === "visible" && roundActive) {
-      await requestWakeLock();
-    }
-  });
+  remaining = durationSec;
+  isPlaying = false;
 
-  function startRound(){
-    // prepara baralho da rodada (não repete dentro da rodada)
-    deckRound = shuffle([...cards]);
-    currentCard = null;
+  setTeamUI();
+  setDeckInfo();
+  setTimerUI();
+  setGameState("idle");
+  show("screenGame");
 
-    remaining = selectedSeconds;
-    roundActive = true;
+  enableWakeLock();
+}
 
-    el.statusText.innerHTML = `Rodada do <b>${teams[currentTeamIndex].name}</b>. Clique em <b>Próxima carta</b> para revelar.`;
-    resetCardFace();
-    updateRoundUI();
-
-    requestWakeLock();
-
-    if (timerId) clearInterval(timerId);
-    timerId = setInterval(() => {
-      if (!roundActive) return;
-      if (remaining > 0) {
-        remaining -= 1;
-        updateRoundUI();
-        if (remaining === 0) {
-          // tempo acabou: trava pontuação e cartas, mas NÃO encerra a rodada (só no FIM)
-          el.statusText.innerHTML = `⏰ Tempo acabou! Clique em <b>FIM</b> para encerrar a rodada.`;
-          setControls();
-          el.nextBtn.classList.add("disabled");
-          el.hitBtn.classList.add("disabled");
-        }
-      }
-    }, 1000);
-  }
-
-  function nextCard(){
-    if (!roundActive) return;
-    if (remaining === 0) return; // acabou o tempo -> não deixa continuar
-    if (deckRound.length === 0) {
-      el.statusText.innerHTML = `Acabaram as cartas desta rodada! Clique em <b>FIM</b>.`;
-      return;
-    }
-    currentCard = deckRound.pop();
-    el.word.textContent = currentCard.word;
-    el.forbidden.textContent = "❌ " + currentCard.forbidden.join(" · ");
-    updateRoundUI();
-  }
-
-  function hit(){
-    // +10 somente se ainda tiver tempo
-    if (!roundActive || remaining === 0 || !currentCard) return;
-    teams[currentTeamIndex].score += 10;
-    updateTeamUI();
-    // não sorteia automaticamente (usuário decide quando puxar a próxima)
-    el.statusText.innerHTML = `✅ +10! Clique em <b>Próxima carta</b> quando quiser.`;
-    updateRoundUI();
-  }
-
-  function endRound(){
-    if (!roundActive) {
-      // ainda permite trocar de time "na marra"? vamos manter simples: só alterna ao fim real.
-      return;
-    }
-    roundActive = false;
-    if (timerId) clearInterval(timerId);
+function stopTimer(){
+  if(timerId){
+    clearInterval(timerId);
     timerId = null;
+  }
+  isPlaying = false;
+}
 
-    releaseWakeLock();
+function startTimer(){
+  stopTimer();
+  isPlaying = true;
+  timerId = setInterval(() => {
+    remaining -= 1;
+    if(remaining <= 0){
+      remaining = 0;
+      setTimerUI();
+      stopTimer();
+      // acabou o tempo: termina jogada e alterna time
+      endTurn(false);
+      return;
+    }
+    setTimerUI();
+  }, 1000);
+}
 
-    // alterna time
-    currentTeamIndex = (currentTeamIndex + 1) % teams.length;
+function drawCard(){
+  if(deck.length === 0){
+    // acabou o baralho: força fim de rodada
+    endRound();
+    return;
+  }
+  currentCard = deck.pop();
+  setDeckInfo();
 
-    // reset UI
-    el.statusText.innerHTML = `Escolha o tempo e toque em <b>Iniciar rodada</b> para o próximo time.`;
-    remaining = 0;
-    deckRound = [];
-    currentCard = null;
-    resetCardFace();
-    updateRoundUI();
+  el("word").textContent = currentCard.word;
+  el("forbidden").textContent = "❌ " + currentCard.forbidden.join(" · ");
+
+  // inicia jogada
+  remaining = durationSec;
+  setTimerUI();
+  setGameState("playing");
+  startTimer();
+}
+
+function endTurn(hit){
+  // se acertou dentro do tempo: +10
+  if(hit && remaining > 0){
+    points[currentTeam] += 10;
   }
 
-  // ====== Eventos ======
-  el.chip30.addEventListener("click", () => { if (!roundActive) { selectedSeconds = 30; setChips(); }});
-  el.chip60.addEventListener("click", () => { if (!roundActive) { selectedSeconds = 60; setChips(); }});
+  stopTimer();
 
-  el.startBtn.addEventListener("click", () => { if (!roundActive) startRound(); });
-  el.nextBtn.addEventListener("click", nextCard);
-  el.hitBtn.addEventListener("click", hit);
-  el.endBtn.addEventListener("click", endRound);
+  // alterna time sempre
+  currentTeam = 1 - currentTeam;
+  setTeamUI();
 
-  // ====== Init ======
-  setChips();
-  updateTeamUI();
-  updateRoundUI();
-  resetCardFace();
+  // vai para tela intermediária
+  setGameState("between");
+}
+
+function nextTurn(){
+  // prepara próxima jogada (sem sortear automaticamente)
+  currentCard = null;
+  remaining = durationSec;
+  setTimerUI();
+  setGameState("idle");
+}
+
+function endRound(){
+  stopTimer();
+  disableWakeLock();
+
+  el("scorePonei").textContent = String(points[0]);
+  el("scoreSol").textContent = String(points[1]);
+
+  show("screenEnd");
+}
+
+/** ===== EVENTOS ===== */
+// Setup duration
+el("btn30").addEventListener("click", () => {
+  durationSec = 30;
+  el("btnStartRound").disabled = false;
+  el("setupHint").textContent = "Duração selecionada: 30s.";
+});
+el("btn60").addEventListener("click", () => {
+  durationSec = 60;
+  el("btnStartRound").disabled = false;
+  el("setupHint").textContent = "Duração selecionada: 1 min.";
+});
+
+el("btnStartRound").addEventListener("click", () => {
+  if(!durationSec) return;
+  startRound();
+});
+
+el("btnNewCard").addEventListener("click", () => {
+  if(isPlaying) return;
+  drawCard();
+});
+
+el("btnHit").addEventListener("click", () => {
+  if(!isPlaying) return;
+  endTurn(true);
+});
+
+el("btnMiss").addEventListener("click", () => {
+  if(!isPlaying) return;
+  endTurn(false);
+});
+
+el("btnNextTurn").addEventListener("click", () => {
+  nextTurn();
+});
+
+// Botão FIM: só mostra pontos no fim
+el("btnEndRound").addEventListener("click", () => {
+  endRound();
+});
+
+// Nova rodada
+el("btnNewRound").addEventListener("click", () => {
+  // volta pro setup
+  durationSec = null;
+  el("btnStartRound").disabled = true;
+  el("setupHint").textContent = "Escolha 30s ou 1 min para habilitar o início.";
+  show("screenSetup");
+});
+
+// inicial
+setDeckInfo();
+show("screenSetup");
 </script>
 </body>
 </html>
